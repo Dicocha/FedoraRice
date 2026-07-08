@@ -1,0 +1,29 @@
+# Gruvbox Dark - Paleta Personalizada 60-30-10
+
+[colors.primary]
+background = "#282828" # bg0
+foreground = "#fbf1c7" # fg0
+
+[colors.cursor]
+text = "#282828"
+cursor = "#fabd2f"    # Amarillo Cálido (Acento 10%)
+
+[colors.normal]
+black   = "#282828"   # bg0
+red     = "#fb4934"   # Marrón/Cobre (Red)
+green   = "#b8bb26"   # Verde Oliva
+yellow  = "#fabd2f"   # Amarillo Cálido
+blue    = "#83a598"   # Azul Grisáceo
+magenta = "#fe8019"   # Naranja Cálido
+cyan    = "#8ec07c"   # Aqua/Cian
+white   = "#ebdbb2"   # fg1
+
+[colors.bright]
+black   = "#504945"   # bg2
+red     = "#fb4934"
+green   = "#b8bb26"
+yellow  = "#fabd2f"
+blue    = "#83a598"
+magenta = "#fe8019"
+cyan    = "#8ec07c"
+white   = "#fbf1c7"
