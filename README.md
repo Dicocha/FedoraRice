@@ -145,6 +145,10 @@ italic.
 
 El fondo es WebP (268 KB en vez de 13 MB en PNG).
 
+El historial también se purgó con `git filter-repo`: los 199 blobs de las
+fuentes que se eliminaron seguían en los commits viejos y `.git` pesaba
+144 MB. Ahora pesa 2.2 MB, sin perder ninguno de los commits.
+
 ### KDE todavía no está completo
 
 Lo que funciona: el terminal completo, el fondo y el teclado. Lo que **no** está
