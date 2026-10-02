@@ -1,0 +1,11 @@
+# bat — config minimo
+# Tema "ansi" para que bat reutilice la paleta Gruvbox que ya trae
+# configurada en la terminal (Alacritty + gruvbox_dark.toml).
+
+--style=header,numbers
+--color=always
+--italic-text=always
+--paging=always
+
+# Que abra al final del archivo, como un editor normal
+--line-range :500
