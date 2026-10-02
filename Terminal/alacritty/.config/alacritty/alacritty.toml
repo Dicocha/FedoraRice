@@ -16,6 +16,10 @@ style = "Bold"
 family = "JetBrainsMono Nerd Font"
 style = "Italic"
 
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font"
+style = "Bold Italic"
+
 [terminal.shell]
 program = "/usr/bin/zsh"
 args = ["--login"]
