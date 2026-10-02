@@ -1,0 +1,18 @@
+# Logs y estado interno de Alacritty
+*.log
+alacritty.log*
+
+# Caché de completados de zsh
+.zcompdump*
+
+# Python: ranger compila el colorscheme dentro del repo (el symlink lo lleva ahí)
+__pycache__/
+*.pyc
+
+# Salidas sueltas de scripts
+nohup.out
+
+# Backups de editors
+*.swp
+*.swo
+*~
