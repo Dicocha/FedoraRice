@@ -13,6 +13,7 @@ zsh + starship   prompt de dos líneas con iconos Nerd Font
 tmux         sesiones automáticas, prefijo Ctrl+A, bordes minimalistas
 fastfetch    panel de info del sistema con logo propio
 nvim, ranger, btop, bat   configs mínimos con la misma paleta
+opencode     agente de IA para la terminal
 ```
 
 ## Requisitos
@@ -30,14 +31,18 @@ cd ~/linux-dotfiles
 ./install.sh
 ```
 
-`install.sh` hace tres cosas:
+`install.sh` hace cuatro cosas:
 
 1. Verifica que estén `git` y `stow`.
-2. Crea los symlinks de configuración con stow.
-3. Ejecuta `execute.sh`, que instala los paquetes con dnf, Oh My Zsh y sus
+2. Instala [opencode](https://opencode.ai) si no lo tienes.
+3. Crea los symlinks de configuración con stow.
+4. Ejecuta `execute.sh`, que instala los paquetes con dnf, Oh My Zsh y sus
    plugins, y aplica el fondo, el teclado y el avatar.
 
 Después de eso, abre una terminal nueva y verás el prompt.
+
+El paso 2 no es crítico: si opencode falla (por ejemplo, sin conexión), el
+script avisa y sigue con lo demás. El resto del rice no depende de él.
 
 ## Cómo funciona: GNU Stow y los symlinks
 
@@ -116,6 +121,20 @@ ls -l ~/.config/          # la 'l' al principio significa symlink
 Cada carpeta dentro guarda archivos en la ruta donde la aplicación los busca.
 Eso es lo que hace que stow pueda recrearlos en el lugar correcto.
 
+### Sobre opencode
+
+No es un paquete de stow ni de dnf: tiene su propio instalador, que deja el
+binario en `~/.opencode/bin`. Esa ruta ya está en el `PATH` gracias al
+`export PATH="$HOME/.opencode/bin:$PATH"` del `.zshrc`, así que no hay nada
+más que configurar.
+
+`install.sh` solo lo descarga si no lo detecta ya instalado. Para actualizarlo
+en cualquier momento, vuelve a correr el instalador oficial:
+
+```bash
+curl -fsSL https://opencode.ai/install | bash
+```
+
 ## Detalles del diseño
 
 ### Qué es de GNOME y qué es de KDE
@@ -174,3 +193,7 @@ respalda lo tuyo con `mv ARCHIVO ARCHIVO.bak` y vuelve a correrlo.
 
 **`stow: Slashes are not permitted in package names`**
 No uses `stow Terminal/zsh`. Es `stow --target="$HOME" --dir=Terminal zsh`.
+
+**`opencode: command not found`**
+No está en el PATH. El `.zshrc` agrega `~/.opencode/bin`; si acabas de
+instalarlo, abre una terminal nueva. Comprueba con `echo $PATH`.

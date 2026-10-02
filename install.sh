@@ -9,8 +9,9 @@
 #
 # Qué hace, en orden:
 #   1. Verifica que estén git y stow.
-#   2. Hace stow de todos los paquetes, creando los symlinks desde ~/.config.
-#   3. Ejecuta execute.sh (paquetes dnf, Oh My Zsh, fondo, teclado, avatar).
+#   2. Instala opencode si no está (agente de IA para la terminal).
+#   3. Hace stow de todos los paquetes, creando los symlinks desde ~/.config.
+#   4. Ejecuta execute.sh (paquetes dnf, Oh My Zsh, fondo, teclado, avatar).
 
 set -euo pipefail
 
@@ -32,7 +33,32 @@ if [ ${#missing[@]} -gt 0 ]; then
     exit 1
 fi
 
-# --- 2. Symlinks con stow ------------------------------------------------
+# --- 2. opencode ----------------------------------------------------------
+# Agente de IA para la terminal. El instalador oficial deja el binario en
+# ~/.opencode/bin, que es justo la ruta que .zshrc agrega al PATH, asi que no
+# hay que hacer nada mas.
+#
+# No es un paquete de dnf ni un paquete de stow: se instala con su propio
+# script, que es lo que se hace aqui. Es idempotente: si ya esta, no lo toca.
+if command -v opencode > /dev/null 2>&1; then
+    echo "🤖 opencode ya instalado ($(opencode --version 2>/dev/null | head -1))."
+elif ! command -v curl > /dev/null 2>&1; then
+    # Sin curl no hay instalador. Avisamos en vez de abortar: el resto del
+    # rice no depende de opencode.
+    echo "⚠️  Falta curl, no puedo instalar opencode."
+    echo "   Instálalo con:  sudo dnf install -y curl"
+    echo "   Después:        curl -fsSL https://opencode.ai/install | bash"
+else
+    echo "🤖 Instalando opencode..."
+    if curl -fsSL https://opencode.ai/install | bash; then
+        echo "   Listo."
+    else
+        echo "   ⚠️  No se pudo instalar. Puedes reintentarlo con:"
+        echo "      curl -fsSL https://opencode.ai/install | bash"
+    fi
+fi
+
+# --- 3. Symlinks con stow ------------------------------------------------
 # Cada paquete es una carpeta que guarda un archivo en la ruta donde la app
 # lo busca. stow crea un symlink desde esa ruta hasta el repo.
 #
@@ -163,7 +189,7 @@ for grupo in "${STOW_GRUPOS[@]}"; do
 done
 echo "   Listo."
 
-# --- 3. Aprovisionar el resto ------------------------------------------
+# --- 4. Aprovisionar el resto ------------------------------------------
 echo
 echo "🚀 Ejecutando execute.sh (puede pedir sudo y tardar)..."
 "$REPO_DIR/execute.sh"
